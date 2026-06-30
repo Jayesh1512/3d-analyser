@@ -1,0 +1,62 @@
+Category,Body/ID,Feature Description,Count,Dim1_mm,Dim2_mm,Dim3_mm,Angle_deg,Notes
+Overall Dimensions,Assembly,Bounding Box (X),1,800.00,NULL,NULL,NULL,Width (X-axis)
+Overall Dimensions,Assembly,Bounding Box (Y),1,710.00,NULL,NULL,NULL,Depth (Y-axis)
+Overall Dimensions,Assembly,Bounding Box (Z),1,1030.00,NULL,NULL,NULL,Height (Z-axis)
+Mass Properties,Assembly,Total Volume (mm3),1,3884028.68,NULL,NULL,NULL,All 31 bodies
+Mass Properties,Assembly,Total Mass (g),1,30489.63,NULL,NULL,NULL,All 31 bodies
+Mass Properties,Assembly,Total Mass (kg),1,30.49,NULL,NULL,NULL,All 31 bodies
+Mass Properties,Assembly,Total Surface Area (mm2),1,2519191.20,NULL,NULL,NULL,All 31 bodies
+Mass Properties,Assembly,Material,1,NULL,NULL,NULL,NULL,Steel (density 0.00785 g/mm3)
+Structural Tube,Body1,Horizontal Tube - X-direction,1,630.00,30.00,30.00,NULL,Mass=1260.17g; Volume=160530.90mm3
+Structural Tube,Body2,Horizontal Tube - Y-direction,1,30.00,630.00,30.00,NULL,Mass=1260.17g; Volume=160530.90mm3
+Structural Tube,Body3,Horizontal Tube - X-direction,1,630.00,30.00,30.00,NULL,Mass=1260.17g; Volume=160530.90mm3
+Structural Tube,Body4,Horizontal Tube - Y-direction,1,30.00,630.00,30.00,NULL,Mass=1260.17g; Volume=160530.90mm3
+Structural Tube,Body5,Vertical Tube - Z-direction,1,30.00,30.00,970.00,NULL,Mass=2037.27g; Volume=259524.95mm3
+Structural Tube,Body6,Vertical Tube - Z-direction,1,30.00,30.00,970.00,NULL,Mass=2037.27g; Volume=259524.95mm3
+Gusset Plate,Body7,Plate-like Body,1,577.35,30.00,640.71,NULL,Mass=2351.14g; Volume=299508.31mm3
+Structural Tube,Body8,Vertical Tube - Z-direction,1,30.00,30.00,970.00,NULL,Mass=2037.27g; Volume=259524.95mm3
+Structural Tube,Body9,Vertical Tube - Z-direction,1,30.00,30.00,970.00,NULL,Mass=2037.27g; Volume=259524.95mm3
+Gusset Plate,Body10,Plate-like Body,1,27.40,3.00,27.40,NULL,Mass=17.26g; Volume=2198.28mm3
+Gusset Plate,Body11,Plate-like Body,1,27.40,3.00,27.40,NULL,Mass=17.26g; Volume=2198.28mm3
+Structural Tube,Body12,Horizontal Tube - Y-direction,1,30.00,624.00,30.00,NULL,Mass=1310.57g; Volume=166952.14mm3
+Gusset Plate,Body13,Plate-like Body,1,50.00,50.00,5.00,NULL,Mass=49.06g; Volume=6250.00mm3
+Gusset Plate,Body14,Plate-like Body,1,50.00,50.00,5.00,NULL,Mass=49.06g; Volume=6250.00mm3
+Gusset Plate,Body15,Plate-like Body,1,50.00,50.00,5.00,NULL,Mass=49.06g; Volume=6250.00mm3
+Gusset Plate,Body16,Plate-like Body,1,50.00,50.00,5.00,NULL,Mass=49.06g; Volume=6250.00mm3
+Gusset Plate,Body17,Plate-like Body,1,50.00,50.00,3.00,NULL,Mass=3.39g; Volume=432.00mm3
+Gusset Plate,Body18,Plate-like Body,1,50.00,50.00,3.00,NULL,Mass=3.39g; Volume=432.00mm3
+Gusset Plate,Body19,Plate-like Body,1,50.00,50.00,3.00,NULL,Mass=3.39g; Volume=432.00mm3
+Gusset Plate,Body20,Plate-like Body,1,50.00,50.00,3.00,NULL,Mass=3.39g; Volume=432.00mm3
+Gusset Plate,Body21,Plate-like Body,1,50.00,50.00,3.00,NULL,Mass=3.39g; Volume=432.00mm3
+Gusset Plate,Body22,Plate-like Body,1,50.00,50.00,3.00,NULL,Mass=3.39g; Volume=432.00mm3
+Gusset Plate,Body23,Plate-like Body,1,50.00,50.00,3.00,NULL,Mass=3.39g; Volume=432.00mm3
+Gusset Plate,Body24,Plate-like Body,1,50.00,50.00,3.00,NULL,Mass=3.39g; Volume=432.00mm3
+Structural Tube,Body25,Horizontal Tube - X-direction,1,800.00,80.00,40.00,NULL,Mass=4820.43g; Volume=614067.44mm3
+Structural Tube,Body26,Horizontal Tube - X-direction,1,800.00,80.00,40.00,NULL,Mass=4820.43g; Volume=614067.44mm3
+Structural Tube,Body27,Horizontal Tube - X-direction,1,570.00,30.00,30.00,NULL,Mass=1197.16g; Volume=152504.35mm3
+Gusset Plate,Body28,Plate-like Body,1,3.00,27.40,27.40,NULL,Mass=17.26g; Volume=2198.28mm3
+Structural Tube,Body29,Horizontal Tube - X-direction,1,597.00,30.00,30.00,NULL,Mass=1253.87g; Volume=159728.24mm3
+Gusset Plate,Body30,Plate-like Body,1,27.40,3.00,27.40,NULL,Mass=17.26g; Volume=2198.28mm3
+Structural Tube,Body31,Horizontal Tube - Y-direction,1,30.00,597.00,30.00,NULL,Mass=1253.87g; Volume=159728.24mm3
+Cylindrical Feature,CYL-01,Cylindrical Faces,120,NULL,NULL,NULL,NULL,Detected cylindrical surfaces; diameters not inferred yet
+Hole Feature (Parametric),N/A,Hole Features,0,NULL,NULL,NULL,NULL,Not inferred yet
+Thread Feature,N/A,Thread Features,0,NULL,NULL,NULL,NULL,NULL
+Fillet Feature,N/A,Fillet Features,0,NULL,NULL,NULL,NULL,NULL
+Chamfer Feature,N/A,Chamfer Features,0,NULL,NULL,NULL,NULL,NULL
+Shell Feature,N/A,Shell Features,0,NULL,NULL,NULL,NULL,NULL
+Draft Feature,N/A,Draft Angle Features,0,NULL,NULL,NULL,NULL,NULL
+Rib Feature,N/A,Rib Features,0,NULL,NULL,NULL,NULL,NULL
+Pattern (Rect),N/A,Rectangular Pattern,0,NULL,NULL,NULL,NULL,NULL
+Pattern (Circ),N/A,Circular Pattern,0,NULL,NULL,NULL,NULL,NULL
+Mirror,N/A,Mirror Feature,0,NULL,NULL,NULL,NULL,NULL
+Sheet Metal,N/A,Sheet Metal Bends,0,NULL,NULL,NULL,NULL,Not inferred / not sheet metal
+Sheet Metal,N/A,Flanges,0,NULL,NULL,NULL,NULL,NULL
+Sheet Metal,N/A,Flat Pattern,0,NULL,NULL,NULL,NULL,NULL
+Sheet Metal,N/A,Cutouts,0,NULL,NULL,NULL,NULL,NULL
+Face Topology,Assembly,Total Faces,394,NULL,NULL,NULL,NULL,Across all 31 bodies
+Face Topology,Assembly,Planar Faces,274,NULL,NULL,NULL,NULL,Detected planar surfaces
+Face Topology,Assembly,Cylindrical Faces,120,NULL,NULL,NULL,NULL,Detected cylindrical surfaces
+Face Topology,Assembly,Total Edges,988,NULL,NULL,NULL,NULL,Across all 31 bodies
+Face Topology,Assembly,Total Vertices,656,NULL,NULL,NULL,NULL,Across all 31 bodies
+Face Topology,Assembly,Open Edges,0,NULL,NULL,NULL,NULL,Quality boundary check
+Face Topology,Assembly,Non-Manifold Edges,0,NULL,NULL,NULL,NULL,Quality manifold check

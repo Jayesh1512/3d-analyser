@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "three-d-analyser"
+version = "0.1.0"
+description = "Phase 1 CAD geometry and topology extraction engine for STEP files."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "three-d-analyser contributors" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+cad = [
+  "cadquery-ocp>=7.7"
+]
+yaml = [
+  "PyYAML>=6"
+]
+dev = [
+  "pytest>=8"
+]
+
+[project.scripts]
+3d-analyser = "three_d_analyser.cli:main"
+3d-analyser-ui = "three_d_analyser.web_app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
