@@ -11,9 +11,17 @@ requires-python = ">=3.9"
 authors = [
   { name = "three-d-analyser contributors" }
 ]
-dependencies = []
+dependencies = [
+  "fastapi>=0.115",
+  "python-multipart>=0.0.9",
+]
 
 [project.optional-dependencies]
+api = [
+  "fastapi>=0.115",
+  "python-multipart>=0.0.9",
+  "uvicorn>=0.30",
+]
 cad = [
   "cadquery-ocp>=7.7"
 ]
@@ -30,3 +38,6 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.vercel]
+entrypoint = "api/index.py"
