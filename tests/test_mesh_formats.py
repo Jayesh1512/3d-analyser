@@ -166,9 +166,10 @@ class MeshFormatTests(unittest.TestCase):
             with csv_path.open(newline="") as csv_file:
                 rows = list(csv.reader(csv_file))
 
-        self.assertEqual(rows[0][0], "Category")
-        self.assertEqual(rows[0][1], "Body/ID")
-        self.assertTrue(any(row[0] == "Overall Dimensions" for row in rows[1:]))
+        self.assertEqual(rows[0][0], "Section")
+        self.assertEqual(rows[0][1], "Group")
+        self.assertEqual(rows[0][2], "Category")
+        self.assertTrue(any(row[0] == "Summary" and row[2] == "Overall Dimensions" for row in rows[1:]))
 
 
 if __name__ == "__main__":

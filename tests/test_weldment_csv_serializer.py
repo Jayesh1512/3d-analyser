@@ -47,11 +47,24 @@ class WeldmentCsvSerializerTests(unittest.TestCase):
         rows = list(csv.reader(io.StringIO(csv_text)))
         self.assertEqual(rows[0], WELDMENT_COLUMNS)
         self.assertIn(
-            ["Overall Dimensions", "Assembly", "Bounding Box (X)", "1", "10.00", "NULL", "NULL", "NULL", "Width (X-axis)"],
+            [
+                "Summary",
+                "Assembly Overview",
+                "Overall Dimensions",
+                "Assembly",
+                "Bounding Box (X)",
+                "1",
+                "10.00",
+                "NULL",
+                "NULL",
+                "NULL",
+                "Width (X-axis)",
+            ],
             rows,
         )
-        self.assertTrue(any(row[0] == "Mass Properties" for row in rows[1:]))
-        self.assertTrue(any(row[0] == "Face Topology" for row in rows[1:]))
+        self.assertTrue(any(row[0] == "Summary" and row[2] == "Mass Properties" for row in rows[1:]))
+        self.assertTrue(any(row[0] == "Geometry" and row[1] == "Other Bodies" for row in rows[1:]))
+        self.assertTrue(any(row[0] == "Topology" and row[2] == "Face Topology" for row in rows[1:]))
 
 
 if __name__ == "__main__":
