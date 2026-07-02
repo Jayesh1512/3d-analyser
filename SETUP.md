@@ -167,14 +167,32 @@ Dependencies are installed from `requirements.txt` and the local package in `pyp
 
 ---
 
-## 9. Git workflow — sync changes to GitHub
+## 9. GitHub push rules (two-repo workflow)
 
-This folder has its **own `.git` directory**. Commits here go to **[Jayesh1512/3d-analyser](https://github.com/Jayesh1512/3d-analyser)**, not directly to the BOM Costing Studio repo.
+This folder is **its own Git repository**. It is also linked into [BOM Costing Studio](https://github.com/xragrawal/bom-costing-studio) as a **submodule** at `three-d-analyser-python-backend/`.
 
-### Edit backend code and push to the backend repo
+That means every backend change touches **two GitHub repos**:
+
+| Repository | Remote | What gets pushed |
+| --- | --- | --- |
+| **This repo (backend)** | [Jayesh1512/3d-analyser](https://github.com/Jayesh1512/3d-analyser) | Python source, tests, API, `SETUP.md`, Vercel config |
+| **Parent BOM repo** | [xragrawal/bom-costing-studio](https://github.com/xragrawal/bom-costing-studio) | Only the **submodule pointer** (commit SHA), not individual backend files |
+
+### Rules
+
+1. **Commit backend code inside this folder** — never `git add three-d-analyser-python-backend/*.py` from the BOM repo root. Always `cd` into this directory first.
+2. **Push this repo first** — backend changes must be on GitHub (`3d-analyser`) before teammates can use them via the submodule.
+3. **Then bump the submodule in the parent repo** — after pushing here, stage the updated pointer in BOM Costing Studio so the parent records which backend commit it uses.
+4. **Default branch is `main`** — push to `origin main` unless you are intentionally using another branch.
+5. **Do not commit `.venv/`, `.vercel/`, or `output/`** — they are gitignored here; keep secrets out of both repos.
+6. **Clone with submodules** — collaborators cloning the BOM repo need `git submodule update --init --recursive` or `git clone --recurse-submodules`.
+
+### Manual push (step by step)
+
+**Step A — push backend changes (this repo):**
 
 ```bash
-cd three-d-analyser-python-backend
+cd three-d-analyser-python-backend   # or stay here if already in this folder
 
 git status
 git add .
@@ -182,18 +200,17 @@ git commit -m "feat: describe your backend change"
 git push origin main
 ```
 
-### Update the parent BOM repo to track the new backend commit
-
-After pushing the backend, from the **BOM Costing Studio root**:
+**Step B — update the parent BOM repo submodule pointer:**
 
 ```bash
-cd ..
+cd ..   # BOM Costing Studio repo root
+
 git add three-d-analyser-python-backend
 git commit -m "chore: bump three-d-analyser-python-backend submodule"
-git push
+git push origin main
 ```
 
-The parent repo stores a **gitlink** (submodule pointer) to a specific commit on `3d-analyser`.
+The parent repo stores a **gitlink** (submodule pointer) to a specific commit on `3d-analyser` — not a copy of the files.
 
 ### One-command helper (from BOM repo root)
 
@@ -201,13 +218,62 @@ The parent repo stores a **gitlink** (submodule pointer) to a specific commit on
 ./scripts/sync-python-backend.sh "feat: your commit message"
 ```
 
-This script commits and pushes inside the submodule, then stages the updated submodule pointer in the parent repo.
+This script:
 
-### Pull latest backend in the parent repo
+1. Commits and pushes any pending changes **inside** `three-d-analyser-python-backend/` to `3d-analyser`
+2. Stages the updated submodule pointer in the parent repo
+3. Prints the parent commit command if the pointer changed
+
+Finish with:
+
+```bash
+git commit -m "chore: bump three-d-analyser-python-backend submodule"
+git push origin main
+```
+
+### Pull latest backend (for BOM repo collaborators)
+
+From the **BOM Costing Studio root**:
+
+```bash
+git submodule update --init --recursive three-d-analyser-python-backend
+```
+
+To fetch the newest backend commit on `main`:
 
 ```bash
 git submodule update --remote three-d-analyser-python-backend
 ```
+
+Then commit the updated pointer in the parent repo if you want the team pinned to that version.
+
+### Standalone clone (backend repo only)
+
+If you cloned [Jayesh1512/3d-analyser](https://github.com/Jayesh1512/3d-analyser) directly (not via the BOM submodule):
+
+```bash
+git clone https://github.com/Jayesh1512/3d-analyser.git
+cd 3d-analyser
+git push origin main
+```
+
+No submodule bump is needed — there is no parent repo. Changes still deploy from this repo to Vercel.
+
+### Quick reference
+
+```
+Edit files in three-d-analyser-python-backend/
+        │
+        ▼
+git commit + git push  ──►  github.com/Jayesh1512/3d-analyser
+        │
+        ▼
+cd .. (BOM root)
+git add three-d-analyser-python-backend
+git commit + git push  ──►  github.com/xragrawal/bom-costing-studio
+```
+
+Or use `./scripts/sync-python-backend.sh "message"` from the BOM root for steps 1–2 (then commit the parent).
 
 ---
 
